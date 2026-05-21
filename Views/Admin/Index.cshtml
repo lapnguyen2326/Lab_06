@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "Admin";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <!-- Bước 8: Trang Admin chỉ cho phép người dùng đã đăng nhập truy cập -->
+        <div class="card shadow border-warning">
+            <div class="card-header bg-warning">
+                <h4 class="mb-0">🔐 Trang Quản trị (Admin)</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h5>Chào mừng quản trị viên!</h5>
+                    <p>Email đăng nhập: <strong>@User.Identity?.Name</strong></p>
+                    <p class="mb-0">Trang này được bảo vệ bởi <code>[Authorize]</code> - chỉ người dùng đã đăng nhập mới truy cập được.</p>
+                </div>
+
+                <h5>Thông tin người dùng hiện tại:</h5>
+                <table class="table table-bordered">
+                    <tr>
+                        <th>Email / Username</th>
+                        <td>@User.Identity?.Name</td>
+                    </tr>
+                    <tr>
+                        <th>Đã xác thực</th>
+                        <td>
+                            @if (User.Identity?.IsAuthenticated == true)
+                            {
+                                <span class="badge bg-success">✓ Có</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">✗ Không</span>
+                            }
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Bước 9: Nút Logout -->
+                <form asp-controller="Account" asp-action="Logout" method="post" class="mt-3">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">🚪 Đăng xuất</button>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary ms-2">Trang chủ</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
